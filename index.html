@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>FTA Origin Qualifier (RVC/CTC) · Open MSME</title>
+  <meta name="description" content="Enter your bill of materials with each input's origin and value; see the Regional Value Content and change-in-tariff-classification test, and whether your product qualifies under India's and the Philippines' FTAs.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="FTA Origin Qualifier (RVC/CTC) · Open MSME">
+  <meta property="og:description" content="Do the rules-of-origin math before you claim the FTA rate: RVC build-down / build-up and CTC, per agreement.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">fta origin</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Export · India &amp; Philippines</div>
+        <h1>FTA Origin Qualifier (RVC/CTC)</h1>
+        <p class="lede">Enter the bill of materials with each input's origin and value. The tool computes Regional Value Content and checks change in tariff classification, so you know whether the product qualifies — and under which agreement — before you claim the preferential rate.</p>
+        <div class="who">
+          <span class="pill">Exporters &amp; their customs brokers</span>
+          <span class="pill reg">AITIGA · CEPA · ECTA</span>
+          <span class="pill reg">ATIGA · ACFTA · RCEP</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="card" aria-labelledby="h-ship">
+        <h2 id="h-ship">Shipment and product</h2>
+        <div class="row4">
+          <div class="field">
+            <label for="exporter">Export from</label>
+            <select id="exporter">
+              <option value="IN">India</option>
+              <option value="PH">Philippines</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="importer">Export to</label>
+            <select id="importer"></select>
+          </div>
+          <div class="field">
+            <label for="p-hs">Product HS code <span class="hint">6–10 digits</span></label>
+            <input type="text" id="p-hs" inputmode="numeric" autocomplete="off" placeholder="8414.51">
+          </div>
+          <div class="field">
+            <label for="p-fob">FOB value <span class="hint">per unit</span></label>
+            <div class="inp has-pre">
+              <span class="pre cursym">₹</span>
+              <input type="text" id="p-fob" inputmode="decimal" autocomplete="off" placeholder="1000.00">
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="p-desc">Product description <span class="hint">optional</span></label>
+          <input type="text" id="p-desc" autocomplete="off" placeholder="Electric desk fan">
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-bom">
+        <h2 id="h-bom">Bill of materials</h2>
+        <p class="small">One line per input used in one unit. Value is what you paid for it (for imported inputs, the CIF value), in the same currency as FOB. Leave origin as <em>Unknown</em> when your supplier cannot prove it — unknown origin always counts as non-originating.</p>
+        <div class="tablewrap">
+          <table class="bom" id="bom">
+            <thead>
+              <tr><th>#</th><th>Input</th><th>HS code</th><th>Origin</th><th class="num">Value</th><th><span class="sr">Remove</span></th></tr>
+            </thead>
+            <tbody id="bom-body"></tbody>
+            <tfoot>
+              <tr><td></td><td colspan="3">Total materials</td><td class="num" id="bom-total">—</td><td></td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" id="add-line" type="button">+ Add input</button>
+        </div>
+
+        <details class="costs">
+          <summary>Build-up costs <span class="hint">used only by the build-up RVC method</span></summary>
+          <div class="row4">
+            <div class="field"><label for="c-labour">Direct labour</label><div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" id="c-labour" inputmode="decimal" autocomplete="off"></div></div>
+            <div class="field"><label for="c-overhead">Direct overhead</label><div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" id="c-overhead" inputmode="decimal" autocomplete="off"></div></div>
+            <div class="field"><label for="c-profit">Profit</label><div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" id="c-profit" inputmode="decimal" autocomplete="off"></div></div>
+            <div class="field"><label for="c-other">Other costs</label><div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" id="c-other" inputmode="decimal" autocomplete="off"></div></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="h-res" aria-live="polite">
+        <h2 id="h-res">Result</h2>
+        <div class="result-primary">
+          <div class="k" id="res-k">Verdict</div>
+          <div class="v" id="res-main">—</div>
+          <div class="sub" id="res-sub">—</div>
+        </div>
+        <ul class="errs" id="errs" hidden></ul>
+        <div id="results"></div>
+        <div class="btnrow">
+          <button class="btn primary" id="example" type="button">Load worked example</button>
+          <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+          <button class="btn ghost" id="clear" type="button">Clear</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-rules">
+        <h2 id="h-rules">Agreement rules <span class="hint">editable — check current rules</span></h2>
+        <p class="small">These are each agreement's <strong>general</strong> rule as a starting point. Many HS codes have a <strong>product-specific rule</strong> (a different RVC %, a different CTC level, or both) in the agreement's annex — look up yours and set it here before relying on the verdict. De minimis is set to 0 (the safe default); raise it only if the agreement allows it for your product.</p>
+        <div class="tablewrap">
+          <table class="rules" id="rules">
+            <thead>
+              <tr><th>Agreement</th><th>RVC %</th><th>Rule</th><th>CTC level</th><th>RVC methods</th><th>De minimis %</th></tr>
+            </thead>
+            <tbody id="rules-body"></tbody>
+          </table>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" id="rules-reset" type="button">Restore default rules</button>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>Every FTA's rules of origin ask one question: has enough happened to this product in the member countries? Two tests answer it.</p>
+        <p><strong>Regional Value Content (RVC)</strong> measures the share of the FOB price that comes from the member countries. The <strong>build-down</strong> method subtracts the value of non-originating materials (VNM): <code>RVC = (FOB − VNM) ÷ FOB</code>. The <strong>build-up</strong> method adds the originating materials (VOM) to your own costs: <code>RVC = (VOM + labour + overhead + profit + other costs) ÷ FOB</code>. Where an agreement allows both, the product passes if either method reaches the threshold.</p>
+        <p><strong>Change in Tariff Classification (CTC)</strong> requires each non-originating input to sit in a different part of the HS than the finished product: a different chapter (CC, first 2 digits), heading (CTH, 4 digits) or subheading (CTSH, 6 digits). An input that stays in the product's own heading has not been "transformed" enough.</p>
+        <p>An input is <strong>originating</strong> when it comes from any party to the agreement being tested — so a Chinese motor counts as originating under ACFTA and RCEP but not under the ASEAN–India agreement. Each agreement then combines the tests its own way: both (AND), either (OR), or one alone.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; limits</summary>
+          <p>Money is held as whole paise or centavos and every percentage comparison is exact integer arithmetic — an RVC of exactly 35.00% meets a 35% threshold; 34.99% does not. Displayed percentages are truncated, never rounded up across a threshold.</p>
+          <p>Origin of each input is what you enter. The tool does not decide whether an input is itself originating (for example, a locally bought part made from imported material); if in doubt, mark it Unknown.</p>
+          <p>Party lists: ASEAN = Brunei, Cambodia, Indonesia, Lao PDR, Malaysia, Myanmar, Philippines, Singapore, Thailand, Viet Nam. RCEP = ASEAN + Australia, China, Japan, Korea, New Zealand (India is not a party). ASEAN+1 and bilateral agreements cover trade between the two sides only.</p>
+          <p>Not modelled: wholly-obtained goods, product-specific process rules (e.g. textile yarn-forward), accumulation of non-party processing, direct-consignment conditions, and other agreements such as the Philippines–Japan EPA or ASEAN–Korea / ASEAN–Australia–New Zealand FTAs.</p>
+          <p>Your data is saved only in this browser (localStorage). Nothing is sent anywhere.</p>
+        </details>
+
+        <div class="note">A pre-check to catch over- and under-claiming, not a ruling. The issuing authority's certificate-of-origin decision and the importing country's customs verification are what count — confirm the product-specific rule for your HS code before you claim.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/origin.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

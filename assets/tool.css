@@ -1,0 +1,45 @@
+/* FTA origin qualifier — tool-specific layout. Shared look lives in style.css. */
+.wrap > section.card { margin:22px 0; }
+.small { font-size:.85rem; color:var(--ink-3); margin:0 0 12px; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+[hidden] { display:none !important; }
+.row4 { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+@media (min-width:760px){ .row4 { grid-template-columns:repeat(4,1fr); } }
+section.card h2 .hint, .costs summary .hint { font-size:.78rem; font-weight:400; color:var(--ink-3); }
+
+.tablewrap { overflow-x:auto; }
+table.bom, table.rules { width:100%; border-collapse:collapse; font-size:.88rem; }
+table.bom th, table.rules th { text-align:left; font-size:.76rem; font-weight:600; color:var(--ink-3); padding:6px 4px; border-bottom:1px solid var(--line-2); white-space:nowrap; }
+table.bom td, table.rules td { padding:5px 4px; border-bottom:1px solid var(--line); vertical-align:middle; }
+table.bom input, table.bom select, table.rules input, table.rules select { padding:8px 9px; font-size:.88rem; }
+table.bom td:first-child { font-family:var(--mono); color:var(--ink-3); width:2em; }
+table.bom .c-hs { width:8.5em; } table.bom .c-origin { width:11em; } table.bom .c-val { width:9em; }
+table.bom input.num { text-align:right; font-family:var(--mono); }
+table.bom th.num, table.bom td.num { text-align:right; font-family:var(--mono); }
+table.bom tfoot td { font-weight:700; border-bottom:none; padding-top:9px; }
+table.rules select { min-width:9.5em; }
+table.rules input { width:5.5em; text-align:right; font-family:var(--mono); }
+table.rules td.agname { font-weight:600; }
+table.rules td.agname small { display:block; font-weight:400; color:var(--ink-3); font-size:.74rem; }
+.del { font:inherit; font-size:1rem; line-height:1; cursor:pointer; border:1px solid var(--line-2); background:var(--surface); color:var(--ink-3); border-radius:7px; padding:7px 10px; }
+.del:hover { color:var(--bad); border-color:var(--bad); }
+.chk { display:flex; gap:6px; align-items:center; font-size:.82rem; color:var(--ink-2); white-space:nowrap; }
+.chk input { accent-color:var(--tool); }
+input[aria-invalid=true] { outline:2px solid var(--bad); }
+
+.costs { margin-top:18px; }
+.costs summary { cursor:pointer; font-weight:600; color:var(--ink-2); font-size:.9rem; margin-bottom:12px; }
+
+.errs { margin:0 0 14px; padding:10px 14px 10px 30px; border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line)); border-radius:8px; color:var(--bad); font-size:.86rem; }
+.agres { border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin:0 0 14px; }
+.agres.yes { border-left:4px solid var(--ok); } .agres.no { border-left:4px solid var(--bad); }
+.agres h3 { margin:0 0 2px; font-size:1rem; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+.agres .full { font-size:.8rem; color:var(--ink-3); margin:0 0 8px; }
+.verdict { font-family:var(--mono); font-size:.72rem; font-weight:700; padding:3px 8px; border-radius:999px; text-transform:uppercase; letter-spacing:.03em; }
+.verdict.yes { background:color-mix(in srgb,var(--ok) 16%,var(--surface)); color:var(--ok); }
+.verdict.no { background:color-mix(in srgb,var(--bad) 14%,var(--surface)); color:var(--bad); }
+.breakdown .pass { color:var(--ok); font-weight:700; } .breakdown .fail { color:var(--bad); font-weight:700; }
+.agres ul { margin:8px 0 0; padding-left:20px; font-size:.85rem; color:var(--ink-2); }
+
+@media (max-width:520px){ .row4 { grid-template-columns:1fr; } }
+@media print { .btnrow, .del, #add-line { display:none; } .tablewrap { overflow:visible; } }

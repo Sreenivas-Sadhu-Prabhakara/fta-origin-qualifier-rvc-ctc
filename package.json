@@ -1,0 +1,6 @@
+{
+  "name": "fta-origin-qualifier-rvc-ctc",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}
