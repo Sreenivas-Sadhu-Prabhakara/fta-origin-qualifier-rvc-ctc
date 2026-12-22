@@ -78,7 +78,7 @@
       <section class="card" aria-labelledby="h-bom">
         <h2 id="h-bom">Bill of materials</h2>
         <p class="small">One line per input used in one unit. Value is what you paid for it (for imported inputs, the CIF value), in the same currency as FOB. Leave origin as <em>Unknown</em> when your supplier cannot prove it — unknown origin always counts as non-originating.</p>
-        <div class="tablewrap">
+        <div tabindex="0" class="tablewrap">
           <table class="bom" id="bom">
             <thead>
               <tr><th>#</th><th>Input</th><th>HS code</th><th>Origin</th><th class="num">Value</th><th><span class="sr">Remove</span></th></tr>
@@ -123,7 +123,7 @@
       <section class="card" aria-labelledby="h-rules">
         <h2 id="h-rules">Agreement rules <span class="hint">editable — check current rules</span></h2>
         <p class="small">These are each agreement's <strong>general</strong> rule as a starting point. Many HS codes have a <strong>product-specific rule</strong> (a different RVC %, a different CTC level, or both) in the agreement's annex — look up yours and set it here before relying on the verdict. De minimis is set to 0 (the safe default); raise it only if the agreement allows it for your product.</p>
-        <div class="tablewrap">
+        <div tabindex="0" class="tablewrap">
           <table class="rules" id="rules">
             <thead>
               <tr><th>Agreement</th><th>RVC %</th><th>Rule</th><th>CTC level</th><th>RVC methods</th><th>De minimis %</th></tr>
