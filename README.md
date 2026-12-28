@@ -67,6 +67,21 @@ combination, CTC level, method and de minimis % is a user-editable parameter —
 your HS code and set it before relying on the verdict. De minimis defaults to 0 % (the conservative
 choice).
 
+### In force but not tested here
+
+Listed in one place, `NOT_MODELLED` in `assets/origin.js`, and shown under "Export to" when you
+export from India. The tool has no preset for these and guesses no threshold. A preference under any
+of them needs a proof of origin under that agreement and goods that meet its product-specific rule;
+before its start date no preference existed under it.
+
+| Agreement | In force from | Source (read 22 Dec 2026, second check of the law audit) |
+|---|---|---|
+| India–Oman Comprehensive Economic Partnership Agreement | 1 June 2026 | [Customs origin rules for the India–Oman CEPA, 2026](https://taxguru.in/custom-duty/customs-tariff-determination-origin-goods-comprehensive-economic-partnership-agreement-india-oman-rules-2026.html) |
+| India–UK Comprehensive Economic and Trade Agreement | 15 July 2026 | [All India Radio News, 15 July 2026](https://newsonair.gov.in/india-uk-comprehensive-economic-and-trade-agreement-comes-into-force-today/) |
+| India–New Zealand Free Trade Agreement | 20 October 2026 | [Open Magazine, 15 October 2026](https://openthemagazine.com/world/india-new-zealand-fta-comes-into-force-on-october-20-canada-deal-targeted-by-year-end); [India Briefing FTA tracker 2026](https://india-briefing.com/news/india-fta-tracker-2026-updates-42864.html) |
+
+The India–EU agreement is **not** in force (signing was expected in December 2026; ratification follows).
+
 ## Install and run
 
 Static page — no build step, no dependencies, no network calls. Serve the folder and open it:
@@ -89,7 +104,11 @@ Tests (Node 18+): `node --test` — they exercise the pure logic in `assets/orig
 - Not modelled: wholly-obtained goods, process rules (e.g. textile yarn-forward), regional
   accumulation of non-party processing, direct consignment, operations deemed insufficient,
   and other agreements (Philippines–Japan EPA, ASEAN–Korea, ASEAN–Japan, ASEAN–Australia–New Zealand,
-  India–Singapore CECA, etc.). Party lists are fixed in code; only rule parameters are editable.
+  India–Singapore CECA, etc.). Three newer Indian agreements are **in force but not tested here**:
+  India–Oman CEPA (from 1 June 2026), India–UK CETA (from 15 July 2026) and India–New Zealand FTA
+  (from 20 October 2026). The tool names them under "Export to" when you export from India, but has
+  no preset for them and guesses no threshold: check the product-specific rule and tariff schedule of
+  the agreement. The India–EU agreement is not in force. Party lists are fixed in code; only rule parameters are editable.
 - All values are in the exporter's currency (₹ or ₱); nothing is converted. Imported inputs should be
   entered at the valuation the agreement prescribes (commonly CIF).
 - Data stays in your browser (localStorage). Nothing is sent anywhere.

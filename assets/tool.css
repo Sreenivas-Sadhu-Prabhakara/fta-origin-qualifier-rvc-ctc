@@ -36,7 +36,7 @@ input[aria-invalid=true] { outline:2px solid var(--bad); }
 .agres h3 { margin:0 0 2px; font-size:1rem; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
 .agres .full { font-size:.8rem; color:var(--ink-3); margin:0 0 8px; }
 .verdict { font-family:var(--mono); font-size:.72rem; font-weight:700; padding:3px 8px; border-radius:999px; text-transform:uppercase; letter-spacing:.03em; }
-.verdict.yes { background:color-mix(in srgb,var(--ok) 16%,var(--surface)); color:var(--ok); }
+.verdict.yes { background:color-mix(in srgb,var(--ok) 16%,var(--surface)); color:color-mix(in srgb,var(--ok) 75%,var(--ink)); }
 .verdict.no { background:color-mix(in srgb,var(--bad) 14%,var(--surface)); color:var(--bad); }
 .breakdown .pass { color:var(--ok); font-weight:700; } .breakdown .fail { color:var(--bad); font-weight:700; }
 .agres ul { margin:8px 0 0; padding-left:20px; font-size:.85rem; color:var(--ink-2); }

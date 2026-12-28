@@ -48,6 +48,19 @@
       rvcPct: "40", combine: "OR", ctc: "CTH", methods: ["build-down", "build-up"], deMinimisPct: "0" }
   ];
 
+  /* Agreements in force for an exporter that this tool does NOT test: named so the user is told they
+     exist, never assessed (no thresholds are guessed for them). Before its in-force date no preference
+     existed under it. Sources: law audit of 22 Dec 2026, second check; links in the README rules table. */
+  var NOT_MODELLED = [
+    { exporter: "IN", name: "India–Oman Comprehensive Economic Partnership Agreement", inForce: "2026-06-01",
+      source: "https://taxguru.in/custom-duty/customs-tariff-determination-origin-goods-comprehensive-economic-partnership-agreement-india-oman-rules-2026.html" },
+    { exporter: "IN", name: "India–UK Comprehensive Economic and Trade Agreement", inForce: "2026-07-15",
+      source: "https://newsonair.gov.in/india-uk-comprehensive-economic-and-trade-agreement-comes-into-force-today/" },
+    { exporter: "IN", name: "India–New Zealand Free Trade Agreement", inForce: "2026-10-20",
+      source: "https://openthemagazine.com/world/india-new-zealand-fta-comes-into-force-on-october-20-canada-deal-targeted-by-year-end" }
+  ];
+  function notModelled(exporter) { return NOT_MODELLED.filter(function (a) { return a.exporter === exporter; }); }
+
   var COMBINES = { AND: "RVC and CTC", OR: "RVC or CTC", RVC: "RVC only", CTC: "CTC only" };
   var CTC_DIGITS = { CC: 2, CTH: 4, CTSH: 6 };
   var CTC_NAMES = { CC: "change of chapter", CTH: "change of tariff heading", CTSH: "change of tariff subheading" };
@@ -273,7 +286,7 @@
 
   var api = {
     ASEAN: ASEAN, COUNTRIES: COUNTRIES, AGREEMENTS: AGREEMENTS, COMBINES: COMBINES, CTC_DIGITS: CTC_DIGITS,
-    CTC_NAMES: CTC_NAMES, METHODS: METHODS, UNKNOWN: UNKNOWN, EXAMPLE: EXAMPLE,
+    CTC_NAMES: CTC_NAMES, METHODS: METHODS, UNKNOWN: UNKNOWN, EXAMPLE: EXAMPLE, NOT_MODELLED: NOT_MODELLED, notModelled: notModelled,
     clone: clone, parseMoney: parseMoney, parsePct: parsePct, hsDigits: hsDigits, hsValid: hsValid,
     formatMinor: formatMinor, formatBp: formatBp, parties: parties, covers: covers, applicable: applicable,
     destinations: destinations, originating: originating, ratioBp: ratioBp, meets: meets, validate: validate,

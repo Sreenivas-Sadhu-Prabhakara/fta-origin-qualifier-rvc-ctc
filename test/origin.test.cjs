@@ -172,3 +172,16 @@ test("VNM above FOB gives a negative RVC, never a pass", () => {
   assert.equal(r.bp, -5000);
   assert.ok(!r.pass);
 });
+
+test("agreements in force but not modelled are named for India, dated, and never assessed", () => {
+  const list = O.notModelled("IN");
+  assert.deepEqual(list.map((a) => a.inForce), ["2026-06-01", "2026-07-15", "2026-10-20"]);
+  for (const a of list) {
+    assert.match(a.name, /^India–(Oman|UK|New Zealand) /);
+    assert.match(a.source, /^https:\/\//);
+    assert.ok(!O.AGREEMENTS.some((g) => g.name === a.name), a.name + " must not get a preset");
+  }
+  assert.deepEqual(O.notModelled("PH"), []);
+  // no guessed preference: India to the UK, Oman or New Zealand is still not a modelled route
+  for (const to of ["GB", "NZ"]) assert.equal(run("IN", to).agreements.length, 0);
+});
