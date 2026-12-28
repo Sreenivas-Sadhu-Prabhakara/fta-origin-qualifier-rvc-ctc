@@ -64,18 +64,11 @@
     sel.value = c.importer;
   }
 
-  function fmtDate(iso) {
-    var m = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], d = iso.split("-");
-    return Number(d[2]) + " " + m[Number(d[1]) - 1] + " " + d[0];
-  }
-  function nmText(list) { return list.map(function (a) { return a.name + " (in force " + fmtDate(a.inForce) + ")"; }).join("; "); }
-
   function fillNotModelled() {
-    var list = O.notModelled(state.case.exporter), note = $("nm-note");
-    $("nm-list").textContent = nmText(O.NOT_MODELLED);
-    note.hidden = !list.length;
-    note.textContent = list.length ? "In force but not tested here: " + nmText(list) +
-      ". If you export under one of them, check its product-specific rule and tariff schedule; this tool cannot say whether you qualify or what duty applies. Shipments before an agreement's start date had no preference under it." : "";
+    var text = O.notModelledNote(state.case.exporter), note = $("nm-note");
+    $("nm-list").textContent = O.notModelledList(O.NOT_MODELLED);
+    note.hidden = !text;
+    note.textContent = text;
   }
 
   function fillShipment() {

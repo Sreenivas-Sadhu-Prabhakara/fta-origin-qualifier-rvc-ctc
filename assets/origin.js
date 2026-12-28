@@ -61,11 +61,22 @@
   ];
   function notModelled(exporter) { return NOT_MODELLED.filter(function (a) { return a.exporter === exporter; }); }
 
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function fmtDate(iso) { var d = iso.split("-"); return Number(d[2]) + " " + MONTHS[Number(d[1]) - 1] + " " + d[0]; }
+  function notModelledList(list) { return list.map(function (a) { return a.name + " (in force " + fmtDate(a.inForce) + ")"; }).join("; "); }
+  /* The note under "Export to". Not a complete list: older agreements (e.g. India–Singapore CECA) are not tested either. */
+  function notModelledNote(exporter) {
+    var list = notModelled(exporter);
+    return list.length ? "Also in force and not tested here, among others: " + notModelledList(list) +
+      ". If you export under one of them, check its product-specific rule and tariff schedule; this tool cannot say whether you qualify or what duty applies. Shipments before an agreement's start date had no preference under it. Older agreements this tool does not model, such as the India–Singapore CECA, are not tested either." : "";
+  }
+
   var COMBINES = { AND: "RVC and CTC", OR: "RVC or CTC", RVC: "RVC only", CTC: "CTC only" };
   var CTC_DIGITS = { CC: 2, CTH: 4, CTSH: 6 };
   var CTC_NAMES = { CC: "change of chapter", CTH: "change of tariff heading", CTSH: "change of tariff subheading" };
   var METHODS = { "build-down": "Build-down", "build-up": "Build-up" };
   var MAX_MINOR = 1e15; // ₹/₱ 10 trillion — anything larger is a typo
+  var MONEY_HELP = ": use a dot for decimals and commas only between groups of digits, e.g. 1,000.50 or 1,00,000.50.";
 
   /* Worked example used in the README, the tests and the "Load example" button. */
   var EXAMPLE = {
@@ -86,8 +97,14 @@
 
   /* "1,234.5" -> 123450 (minor units). Up to 2 decimals, no sign. null if not a valid amount. */
   function parseMoney(s) {
-    var t = String(s == null ? "" : s).replace(/[,\s₹₱]/g, "");
+    var t = String(s == null ? "" : s).replace(/[\s₹₱]/g, "");
     if (t === "") return 0;
+    // A comma is only a thousands separator: 1,000,000 or Indian 10,00,000. "1,5" or "80,50" is refused, never read as 15 or 8050.
+    var whole = t.split(".")[0];
+    if (whole.indexOf(",") >= 0) {
+      if (!/^\d{1,3}(,\d{3})+$/.test(whole) && !/^\d{1,2}(,\d{2})*,\d{3}$/.test(whole)) return null;
+      t = t.replace(/,/g, "");
+    }
     var m = /^(\d*)(?:\.(\d{0,2}))?$/.exec(t);
     if (!m || (m[1] === "" && !m[2])) return null;
     var v = Number(m[1] || "0") * 100 + Number(((m[2] || "") + "00").slice(0, 2));
@@ -175,12 +192,12 @@
     var p = input.product || {};
     var fob = parseMoney(p.fob);
     if (!hsValid(p.hs)) errors.push("Product HS code must have 6 to 10 digits.");
-    if (fob === null) errors.push("FOB value is not a valid amount.");
+    if (fob === null) errors.push("FOB value '" + p.fob + "' is not a valid amount" + MONEY_HELP);
     else if (fob <= 0) errors.push("FOB value must be more than zero.");
     var costs = {};
     ["labour", "overhead", "profit", "other"].forEach(function (k) {
       var v = parseMoney(p[k]);
-      if (v === null) errors.push("Build-up cost '" + k + "' is not a valid amount.");
+      if (v === null) errors.push("Build-up cost '" + k + "' value '" + p[k] + "' is not a valid amount" + MONEY_HELP);
       costs[k] = v || 0;
     });
     var lines = [];
@@ -189,7 +206,7 @@
       if (blank) return;
       var v = parseMoney(l.value);
       var n = i + 1;
-      if (v === null) errors.push("Line " + n + ": value is not a valid amount.");
+      if (v === null) errors.push("Line " + n + ": value '" + l.value + "' is not a valid amount" + MONEY_HELP);
       if (!hsValid(l.hs)) errors.push("Line " + n + ": HS code must have 6 to 10 digits.");
       lines.push({ index: i, desc: l.desc || "", hs: hsDigits(l.hs), origin: l.origin || UNKNOWN, value: v || 0 });
     });
@@ -286,7 +303,7 @@
 
   var api = {
     ASEAN: ASEAN, COUNTRIES: COUNTRIES, AGREEMENTS: AGREEMENTS, COMBINES: COMBINES, CTC_DIGITS: CTC_DIGITS,
-    CTC_NAMES: CTC_NAMES, METHODS: METHODS, UNKNOWN: UNKNOWN, EXAMPLE: EXAMPLE, NOT_MODELLED: NOT_MODELLED, notModelled: notModelled,
+    CTC_NAMES: CTC_NAMES, METHODS: METHODS, UNKNOWN: UNKNOWN, EXAMPLE: EXAMPLE, NOT_MODELLED: NOT_MODELLED, notModelled: notModelled, notModelledList: notModelledList, notModelledNote: notModelledNote,
     clone: clone, parseMoney: parseMoney, parsePct: parsePct, hsDigits: hsDigits, hsValid: hsValid,
     formatMinor: formatMinor, formatBp: formatBp, parties: parties, covers: covers, applicable: applicable,
     destinations: destinations, originating: originating, ratioBp: ratioBp, meets: meets, validate: validate,

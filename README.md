@@ -70,13 +70,13 @@ choice).
 ### In force but not tested here
 
 Listed in one place, `NOT_MODELLED` in `assets/origin.js`, and shown under "Export to" when you
-export from India. The tool has no preset for these and guesses no threshold. A preference under any
+export from India, worded "among others": it is not a complete list of what this tool leaves out. The tool has no preset for these and guesses no threshold. A preference under any
 of them needs a proof of origin under that agreement and goods that meet its product-specific rule;
 before its start date no preference existed under it.
 
-| Agreement | In force from | Source (read 22 Dec 2026, second check of the law audit) |
+| Agreement | In force from | Source (found by the law audit on 22 Dec 2026; re-opened 29 Dec 2026) |
 |---|---|---|
-| India–Oman Comprehensive Economic Partnership Agreement | 1 June 2026 | [Customs origin rules for the India–Oman CEPA, 2026](https://taxguru.in/custom-duty/customs-tariff-determination-origin-goods-comprehensive-economic-partnership-agreement-india-oman-rules-2026.html) |
+| India–Oman Comprehensive Economic Partnership Agreement | 1 June 2026 | Notification 48/2026-Customs (N.T.) of 29 May 2026, origin rules in force 1 June 2026: [text on taxguru](https://taxguru.in/custom-duty/customs-tariff-determination-origin-goods-comprehensive-economic-partnership-agreement-india-oman-rules-2026.html) |
 | India–UK Comprehensive Economic and Trade Agreement | 15 July 2026 | [All India Radio News, 15 July 2026](https://newsonair.gov.in/india-uk-comprehensive-economic-and-trade-agreement-comes-into-force-today/) |
 | India–New Zealand Free Trade Agreement | 20 October 2026 | [Open Magazine, 15 October 2026](https://openthemagazine.com/world/india-new-zealand-fta-comes-into-force-on-october-20-canada-deal-targeted-by-year-end); [India Briefing FTA tracker 2026](https://india-briefing.com/news/india-fta-tracker-2026-updates-42864.html) |
 

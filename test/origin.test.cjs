@@ -185,3 +185,28 @@ test("agreements in force but not modelled are named for India, dated, and never
   // no guessed preference: India to the UK, Oman or New Zealand is still not a modelled route
   for (const to of ["GB", "NZ"]) assert.equal(run("IN", to).agreements.length, 0);
 });
+
+test("parseMoney: a comma is only a well-formed thousands separator (trap 25)", () => {
+  assert.equal(O.parseMoney("1,000,000.50"), 100000050); // international grouping
+  assert.equal(O.parseMoney("10,00,000.50"), 100000050); // Indian grouping
+  assert.equal(O.parseMoney("₹ 1,000"), 100000);
+  assert.equal(O.parseMoney("1,5"), null); // a decimal comma, never 15
+  assert.equal(O.parseMoney("80,50"), null); // never 8050
+  assert.equal(O.parseMoney("1,00,00"), null); // misplaced group, never 10000
+  assert.equal(O.parseMoney("1,0000"), null);
+  assert.equal(O.parseMoney("1.5,0"), null);
+  const c = withRoute("IN", "SG");
+  c.lines[0].value = "1,5";
+  const v = O.validate(c);
+  assert.ok(!v.ok);
+  assert.ok(v.errors.some((e) => e.includes("'1,5'")), "the message says what was typed");
+});
+
+test("the India note names the 2026 agreements but does not read as the complete list", () => {
+  const note = O.notModelledNote("IN");
+  for (const d of ["1 Jun 2026", "15 Jul 2026", "20 Oct 2026"]) assert.ok(note.includes(d), d);
+  assert.match(note, /among others/);
+  assert.match(note, /India–Singapore CECA/);
+  assert.match(note, /no preference under it/);
+  assert.equal(O.notModelledNote("PH"), "");
+});
